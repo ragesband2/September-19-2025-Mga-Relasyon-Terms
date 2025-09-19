@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Terms Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .term-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            background-color: #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .term-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            filter: blur(5px);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        /* Animation for color changes */
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            25% { filter: hue-rotate(90deg) saturate(1.5); }
+            50% { filter: hue-rotate(180deg) saturate(1); }
+            75% { filter: hue-rotate(270deg) saturate(1.5); }
+            100% { filter: hue-rotate(360deg) saturate(1); }
+        }
+
+        @keyframes glowEffect {
+            0%, 100% { 
+                box-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px currentColor;
+            }
+            50% { 
+                box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px currentColor;
+            }
+        }
+
+        .animate-color {
+            animation: colorShift 2s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glowEffect 2s ease-in-out infinite;
+        }
+
+        /* Voice indicator */
+        .voice-indicator {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background-color: #ff5722;
+            border-radius: 50%;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            .term-image {
+                width: 60px;
+                height: 60px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Relasyon Terms</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Kodigo</th>
+                    <th>Pangalan</th>
+                    <th>Illustrasyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>A</td>
+                    <td>Pangangalunya</td>
+                    <td><div class="term-image" style="background-color: #e74c3c;" onclick="playVoice('A')"><span>A</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>Bigamiya</td>
+                    <td><div class="term-image" style="background-color: #9b59b6;" onclick="playVoice('B')"><span>B</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>Konkubinato</td>
+                    <td><div class="term-image" style="background-color: #f39c12;" onclick="playVoice('C')"><span>C</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>D</td>
+                    <td>Diborsiyo</td>
+                    <td><div class="term-image" style="background-color: #27ae60;" onclick="playVoice('D')"><span>D</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>T</td>
+                    <td>Ikatlong Gulong</td>
+                    <td><div class="term-image" style="background-color: #3498db;" onclick="playVoice('T')"><span>T</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>R</td>
+                    <td>Pagbawi</td>
+                    <td><div class="term-image" style="background-color: #1abc9c;" onclick="playVoice('R')"><span>R</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>E</td>
+                    <td>Dating Kasintahan</td>
+                    <td><div class="term-image" style="background-color: #e67e22;" onclick="playVoice('E')"><span>E</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>F</td>
+                    <td>Zone ng Kaibigan</td>
+                    <td><div class="term-image" style="background-color: #95a5a6;" onclick="playVoice('F')"><span>F</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>G</td>
+                    <td>Pag-iwan nang Walang Balita</td>
+                    <td><div class="term-image" style="background-color: #34495e;" onclick="playVoice('G')"><span>G</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>H</td>
+                    <td>Mag-hook up, Maghiwalay</td>
+                    <td><div class="term-image" style="background-color: #8e44ad;" onclick="playVoice('H')"><span>H</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>I</td>
+                    <td>Pangangalunya, Kawalang Hanggan</td>
+                    <td><div class="term-image" style="background-color: #d35400;" onclick="playVoice('I')"><span>I</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>J</td>
+                    <td>Pagkainggit</td>
+                    <td><div class="term-image" style="background-color: #c0392b;" onclick="playVoice('J')"><span>J</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>K</td>
+                    <td>Takda/Kapalaran</td>
+                    <td><div class="term-image" style="background-color: #16a085;" onclick="playVoice('K')"><span>K</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>Matapat</td>
+                    <td><div class="term-image" style="background-color: #2980b9;" onclick="playVoice('L')"><span>L</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>M</td>
+                    <td>Monogamiya</td>
+                    <td><div class="term-image" style="background-color: #7f8c8d;" onclick="playVoice('M')"><span>M</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>O</td>
+                    <td>Relasyong Bukas</td>
+                    <td><div class="term-image" style="background-color: #f1c40f;" onclick="playVoice('O')"><span>O</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>P</td>
+                    <td>Poligamiya</td>
+                    <td><div class="term-image" style="background-color: #2ecc71;" onclick="playVoice('P')"><span>P</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>Q</td>
+                    <td>Masungit/Madaldal sa Pagtatalo</td>
+                    <td><div class="term-image" style="background-color: #e91e63;" onclick="playVoice('Q')"><span>Q</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>R</td>
+                    <td>Pagtanggi</td>
+                    <td><div class="term-image" style="background-color: #9acd32;" onclick="playVoice('R2')"><span>R</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>Seks/Seksuwal</td>
+                    <td><div class="term-image" style="background-color: #ff69b4;" onclick="playVoice('S')"><span>S</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>T</td>
+                    <td>Tiwala</td>
+                    <td><div class="term-image" style="background-color: #87ceeb;" onclick="playVoice('T2')"><span>T</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>U</td>
+                    <td>Pagkakaisa</td>
+                    <td><div class="term-image" style="background-color: #dda0dd;" onclick="playVoice('U')"><span>U</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>V</td>
+                    <td>Pagiging Vulnerable</td>
+                    <td><div class="term-image" style="background-color: #cd853f;" onclick="playVoice('V')"><span>V</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>W</td>
+                    <td>Mahina</td>
+                    <td><div class="term-image" style="background-color: #66cdaa;" onclick="playVoice('W')"><span>W</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>X</td>
+                    <td>Dating Kasintahan/Dating Kaibigan</td>
+                    <td><div class="term-image" style="background-color: #ffa07a;" onclick="playVoice('X')"><span>X</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>Y</td>
+                    <td>Pananabik/Pagnanais</td>
+                    <td><div class="term-image" style="background-color: #98fb98;" onclick="playVoice('Y')"><span>Y</span><div class="voice-indicator"></div></div></td>
+                </tr>
+                <tr>
+                    <td>Z</td>
+                    <td>Zombie, Libingan, Huling Pag-ibig</td>
+                    <td><div class="term-image" style="background-color: #dc143c;" onclick="playVoice('Z')"><span>Z</span><div class="voice-indicator"></div></div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Audio context for speech synthesis
+        const synth = window.speechSynthesis;
+
+        function playVoice(term) {
+            // Stop any currently playing voice
+            synth.cancel();
+
+            // Get the term name from our mapping
+            const termNames = {
+                'A': 'Pangangalunya',
+                'B': 'Bigamiya',
+                'C': 'Konkubinato',
+                'D': 'Diborsiyo',
+                'T': 'Ikatlong Gulong',
+                'R': 'Pagbawi',
+                'E': 'Dating Kasintahan',
+                'F': 'Zone ng Kaibigan',
+                'G': 'Pag-iwan nang Walang Balita',
+                'H': 'Mag-hook up, Maghiwalay',
+                'I': 'Pangangalunya, Kawalang Hanggan',
+                'J': 'Pagkainggit',
+                'K': 'Takda/Kapalaran',
+                'L': 'Matapat',
+                'M': 'Monogamiya',
+                'O': 'Relasyong Bukas',
+                'P': 'Poligamiya',
+                'Q': 'Masungit/Madaldal sa Pagtatalo',
+                'R2': 'Pagtanggi',
+                'S': 'Seks/Seksuwal',
+                'T2': 'Tiwala',
+                'U': 'Pagkakaisa',
+                'V': 'Pagiging Vulnerable',
+                'W': 'Mahina',
+                'X': 'Dating Kasintahan/Dating Kaibigan',
+                'Y': 'Pananabik/Pagnanais',
+                'Z': 'Zombie, Libingan, Huling Pag-ibig'
+            };
+
+            const termName = termNames[term] || term;
+            
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance(termName);
+            utterance.lang = 'tl-PH'; // Tagalog language setting
+            
+            // Add voice characteristics for better naturalness
+            utterance.rate = 0.8;
+            utterance.pitch = 1.0;
+            utterance.volume = 1.0;
+
+            // Find the clicked element
+            const clickedElement = event.target.closest('.term-image');
+            
+            // Show voice indicator
+            const indicator = clickedElement.querySelector('.voice-indicator');
+            indicator.style.display = 'block';
+            
+            // Start color animation
+            clickedElement.classList.add('animate-color', 'animate-glow');
+
+            // Play the voice
+            synth.speak(utterance);
+
+            // Reset after animation completes
+            setTimeout(() => {
+                clickedElement.classList.remove('animate-color', 'animate-glow');
+                indicator.style.display = 'none';
+            }, 2000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Relasyon Terms Table loaded successfully!');
+        });
+    </script>
+</body>
+</html>
